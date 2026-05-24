@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react' 
 import axios from 'axios'
-import { useParams } from 'react-router-dom' /*useParams es un hook de React Router que permite acceder a los parámetros de la URL. En este caso, se obtiene el id del personaje que se quiere mostrar*/
-
+import { useParams, Link } from 'react-router-dom' /*useParams es un hook de React Router que permite acceder a los parámetros de la URL. En este caso, se obtiene el id del personaje que se quiere mostrar*/
+import EpisodeList from '../components/EpisodeList'
 
 function CharacterDetail() {
   const { id } = useParams()
@@ -39,6 +39,8 @@ function CharacterDetail() {
 
   return (
     <div>
+      <Link to="/">Volver</Link>
+
       <h2>{character.name}</h2>
 
       <img
@@ -50,14 +52,7 @@ function CharacterDetail() {
       <p>Especie: {character.species}</p>
 
       <h3>Episodios</h3>
-      <ul>
-        {character.episode.map((episode) => ( /*character.episode contiene un array de URLs de episodios. map() recorre cada episodio uno por uno.
-        (episode) reperesenta una URL de episodio; se usa como key y también para obtener el número del episodio.*/
-          <li key={episode}> {/*se usa la URL como key porque cada episodio tiene una URL única.*/}
-            Episodio {episode.split('/').pop()} {/*episode.split('/') separa la URL en partes usando '/' como separador, y pop() devuelve la última parte o valor, que es el número del episodio*/}
-          </li>
-        ))}
-      </ul>
+      <EpisodeList episodes={character.episode} />
     </div>
   ) 
 }

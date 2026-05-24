@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react'
 import axios from 'axios'
 
 import CharacterCard from '../components/CharacterCard'
+import SearchBar from '../components/SearchBar'
+import StatusFilter from '../components/StatusFilter'
+import Pagination from '../components/Pagination'
 
 function Home() {
   const [characters, setCharacters] = useState([]) /*estado para almacenar los personajes obtenidos de la API*/
@@ -37,40 +40,10 @@ function Home() {
   return (
     <div>
       <h2>Personajes</h2>
-      <input
-        type="text"
-        placeholder="Buscar personaje"
-        value={search}
-        onChange={(e) => { /*Cuando el usuario escribe: se actualiza search y vuelve a página 1*/
-          setSearch(e.target.value)
-          setPage(1)
-        }}
-      />
 
-      <select
-        value={status}
-        onChange={(e) => { /*Cuando cambia el filtro: se actualiza status y vuelve a página 1*/
-          setStatus(e.target.value)
-          setPage(1)
-        }}>
+      <SearchBar search={search} setSearch={setSearch} setPage={setPage} />
+      <StatusFilter status={status} setStatus={setStatus} setPage={setPage} />
 
-        <option value="">
-          Todos
-        </option>
-
-        <option value="alive">
-          Vivo
-        </option>
-
-        <option value="dead">
-          Muerto
-        </option>
-
-        <option value="unknown">
-          Desconocido
-        </option>
-      </select>
-      
       {loading &&(
         <h2>Cargando...</h2>
       )}
@@ -80,7 +53,7 @@ function Home() {
       )}
 
       {!loading && !error && (
-        <ul>
+        <ul className="list">
           {characters.map((character) => (
             <CharacterCard
               key={character.id}
@@ -90,24 +63,7 @@ function Home() {
         </ul>
       )}
 
-      <button
-        disabled={page === 1}
-        onClick={() =>
-          setPage(page - 1)
-        }>
-        Anterior
-      </button>
-
-      <span>
-        Página {page}
-      </span>
-
-      <button
-        onClick={() =>
-          setPage(page + 1)
-        }>
-        Siguiente
-      </button>
+      <Pagination page={page} setPage={setPage} />
     </div>
   )
 }

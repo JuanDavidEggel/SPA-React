@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 function CharacterCard({ character }) {
 
   return (
-    <li>
+    <li className="card">
       <Link to={`/character/${character.id}`}> {/*Forma de cambiar de página en React Router*/}
 
         <img
