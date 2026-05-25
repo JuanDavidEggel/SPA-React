@@ -8,7 +8,7 @@ function SearchBar({ search, setSearch, setPage }) {
           setSearch(e.target.value)
           setPage(1)
         }}
-      />
+        />
     )
 }
 

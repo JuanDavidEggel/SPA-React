@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import axios from 'axios'
+import { Link } from 'react-router-dom'
 
 import CharacterCard from '../components/CharacterCard'
 import SearchBar from '../components/SearchBar'
@@ -39,6 +40,7 @@ function Home() {
 
   return (
     <div>
+      <Link to="/episodes">Buscar episodio</Link>
       <h2>Personajes</h2>
 
       <SearchBar search={search} setSearch={setSearch} setPage={setPage} />

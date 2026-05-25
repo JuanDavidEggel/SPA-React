@@ -4,6 +4,7 @@ import './App.css'
 import Home from './pages/Home'
 import CharacterDetail from './pages/CharacterDetail'
 import EpisodeDetail from './pages/EpisodeDetail'
+import EpisodeSearch from './pages/EpisodeSearch'
 
 function App() {
   return (
@@ -16,6 +17,8 @@ function App() {
         <Route path="/character/:id" element={<CharacterDetail />} />
 
         <Route path="/episode/:id" element={<EpisodeDetail />} />
+
+        <Route path="/episodes" element={<EpisodeSearch />}/>
       </Routes>
     </div>
   )
