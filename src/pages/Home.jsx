@@ -40,32 +40,38 @@ function Home() {
 
   return (
     <div>
-      <Link to="/episodes">Buscar episodio</Link>
-      <h2>Personajes</h2>
+        <div className="menu">
+          <Link className="menu-link" to="/episodes">Buscar episodio</Link>
+          <Link className="menu-link" to="/locations">Ver locaciones</Link>
+        </div>
 
-      <SearchBar search={search} setSearch={setSearch} setPage={setPage} />
-      <StatusFilter status={status} setStatus={setStatus} setPage={setPage} />
+        <h2>Personajes</h2>
 
-      {loading &&(
-        <h2>Cargando...</h2>
-      )}
+        <div className="filters">
+          <SearchBar search={search} setSearch={setSearch} setPage={setPage} />
+          <StatusFilter status={status} setStatus={setStatus} setPage={setPage} />
+        </div>
 
-      {error &&(
-        <h2>No se encontraron personajes</h2>
-      )}
+        {loading &&(
+          <h2>Cargando...</h2>
+        )}
 
-      {!loading && !error && (
-        <ul className="list">
-          {characters.map((character) => (
-            <CharacterCard
-              key={character.id}
-              character={character}
-            />
-          ))}
-        </ul>
-      )}
+        {error &&(
+          <h2>No se encontraron personajes</h2>
+        )}
 
-      <Pagination page={page} setPage={setPage} />
+        {!loading && !error && (
+          <ul className="list">
+            {characters.map((character) => (
+              <CharacterCard
+                key={character.id}
+                character={character}
+              />
+            ))}
+          </ul>
+        )}
+
+        <Pagination page={page} setPage={setPage} />
     </div>
   )
 }

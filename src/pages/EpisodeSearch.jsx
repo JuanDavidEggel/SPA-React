@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
 import axios from 'axios'
-import { Link } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
 
 function EpisodeSearch() {
- const [episodes,setEpisodes]=useState([])
- const [search,setSearch]=useState('')
- const [loading,setLoading]=useState(false)
+    const navigate = useNavigate()
+    const [episodes,setEpisodes]=useState([])
+    const [search,setSearch]=useState('')
+    const [loading,setLoading]=useState(false)
 
  useEffect(()=>{
     if(search===''){
@@ -31,34 +32,42 @@ function EpisodeSearch() {
  },[search])
 
  return(
-    <div>
-        <Link to="/">Volver</Link>
+    <div className="page-container">
+        <button onClick={() => navigate(-1)}>
+         Volver
+        </button>
 
-        <h2>Buscar episodio</h2>
+        <div className="page-box">
+            <h2>Buscar episodio</h2>
 
-        <input
-            value={search}
-            placeholder="Buscar episodio"
-            onChange={(e)=> {
-                setSearch(e.target.value)
-            }}
-        />
+            <input
+                value={search}
+                placeholder="Buscar episodio"
+                onChange={(e)=> {
+                    setSearch(e.target.value)
+                }}
+            />
 
-        {loading && (
-            <p>Buscando...</p>
-        )}
-        
-        <ul>{
-            episodes.map((episode)=>(
-                    <li key={episode.id}>
-                        <Link
-                        to={`/episode/${episode.id}`}>
-                        {episode.name}
-                        </Link>
-                    </li>
-                ))
-            }
-        </ul>
+            <p className="search-text">
+                Escribí el nombre de un episodio para buscar información.
+            </p>
+
+            {loading && (
+                <p>Buscando...</p>
+            )}
+            
+            <ul className="search-results">{
+                episodes.map((episode)=>(
+                        <li key={episode.id}>
+                            <Link
+                            to={`/episode/${episode.id}`}>
+                            {episode.name}
+                            </Link>
+                        </li>
+                    ))
+                }
+            </ul>
+        </div>
     </div>
  )
 }

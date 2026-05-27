@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 
 function EpisodeList({ episodes }) {
     return (
-        <ul>
+        <ul className="episode-list">
             {episodes.map((episode) => (
                 <li key={episode}>
                     <Link to={`/episode/${episode.split('/').pop()}`}>

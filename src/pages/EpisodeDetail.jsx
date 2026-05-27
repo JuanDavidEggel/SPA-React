@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import axios from 'axios'
-import { useParams, Link } from 'react-router-dom'
+import { useParams, useNavigate, Link } from 'react-router-dom'
 
 function EpisodeDetail() {
   const { id } = useParams()
+  const navigate = useNavigate()
   const [episode,setEpisode]=useState(null)
   const [loading,setLoading]=useState(true)
   const [error,setError]=useState(false)
@@ -38,7 +39,9 @@ function EpisodeDetail() {
 
   return (
     <div>
-      <Link to="/">Volver</Link>
+      <button onClick={() => navigate(-1)}>
+        Volver
+      </button>
 
       <h2>{episode.name}</h2>
 
@@ -47,11 +50,13 @@ function EpisodeDetail() {
 
       <h3>Personajes</h3>
 
-      <ul>
+      <ul className="search-results">
         {
           episode.characters.map((character)=>(
             <li key={character}>
-              Personaje {character.split('/').pop()}
+              <Link to={`/character/${character.split('/').pop()}`}>
+                Personaje {character.split('/').pop()}
+              </Link>
             </li>
           ))
         }

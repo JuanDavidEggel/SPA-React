@@ -1,25 +1,153 @@
 .app {
-  padding: 20px;
+  padding: 30px;
 }
 
 .title {
   text-align: center;
+  font-size: 45px;
+  color: #97ce4c;
+  margin-bottom: 40px;
+}
+
+h2 {
+  margin-bottom: 25px;
+}
+
+.page-box h2 {
+  color: #97ce4c;
+}
+
+.page-box h3 {
+  margin-top: 25px;
+}
+
+.menu {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.menu-link {
+  background-color: #2d3139;
+  padding: 12px 18px;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.menu-link:hover {
+  background-color: #3a404a;
+}
+
+.filters {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+input {
+  width: 260px;
+  height: 45px;
+}
+
+select {
+  height: 45px;
+}
+
+button {
+  background-color: #6c5ce7;
+  color: white;
+}
+
+button:hover {
+  opacity: 0.9;
 }
 
 .list {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
-
   justify-content: center;
-
+  gap: 25px;
   padding: 0;
 }
 
 .card {
-  border: 1px solid gray;
+  background-color: #2d3139;
+  border-radius: 12px;
   padding: 15px;
-  width: 220px;
+  width: 240px;
   list-style: none;
   text-align: center;
+  transition: 0.3s;
 }
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.locations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.location {
+  background-color: #3a404a;
+  padding: 20px;
+  width: 250px;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.location:hover {
+  transform: translateY(-5px);
+}
+
+.location h3 {
+  margin-bottom: 18px;
+  color: #97ce4c;
+}
+
+.location p {
+  margin-bottom: 10px;
+}
+
+.page-container {
+  padding-top: 20px;
+}
+
+.page-box {
+  background-color: #2d3139;
+  padding: 35px;
+  border-radius: 20px;
+  margin-top: 20px;
+  width: 100%;
+box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);}
+
+.episode-list li {
+  margin-bottom: 12px;
+}
+
+.search-text {
+  color: #bdbdbd;
+  margin-top: 30px;
+}
+
+.search-results {
+  margin-top: 25px;
+  padding: 0;
+}
+
+.search-results li {
+  list-style: none;
+  background-color: #3a404a;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
