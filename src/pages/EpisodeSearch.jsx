@@ -7,14 +7,17 @@ function EpisodeSearch() {
     const [episodes,setEpisodes]=useState([])
     const [search,setSearch]=useState('')
     const [loading,setLoading]=useState(false)
+    const [error, setError] = useState(false)
 
  useEffect(()=>{
     if(search===''){
         setEpisodes([])
+        setError(false)
         return
     }
 
     setLoading(true)
+    setError(false)
 
     axios.get(`https://rickandmortyapi.com/api/episode/?name=${search}`)
 
@@ -24,6 +27,7 @@ function EpisodeSearch() {
 
         .catch(()=>{
             setEpisodes([])
+            setError(true)
         })
 
         .finally(()=>{
@@ -53,7 +57,11 @@ function EpisodeSearch() {
             </p>
 
             {loading && (
-                <p>Buscando...</p>
+                <p>Buscando...</p> //muestra el mensaje dentro de la página, el resto del contenido sigue renderizándose
+            )}
+
+            {error &&(
+                <p>Ocurrió un error al buscar el episodio.</p>
             )}
             
             <ul className="search-results">{

@@ -3,7 +3,7 @@ import axios from 'axios'
 import { useParams, useNavigate, Link } from 'react-router-dom'
 
 function EpisodeDetail() {
-  const { id } = useParams()
+  const { id } = useParams() //obtiene el id dinamico desde la URL
   const navigate = useNavigate()
   const [episode,setEpisode]=useState(null)
   const [loading,setLoading]=useState(true)
@@ -30,11 +30,11 @@ function EpisodeDetail() {
   },[id])
 
   if(loading) {
-    return <h2>Cargando...</h2>
+    return <p>Cargando...</p> // muestra solo el mensaje, nada más de la página se renderiza
   }
     
   if(error) {
-    return <h2>Error</h2>
+    return <p>Error</p>
   }
 
   return (
@@ -52,7 +52,7 @@ function EpisodeDetail() {
 
       <ul className="search-results">
         {
-          episode.characters.map((character)=>(
+          episode.characters.map((character)=>( //episode.characters es un array de URLs de personajes, se itera con map para renderizar un Link por cada personaje.
             <li key={character}>
               <Link to={`/character/${character.split('/').pop()}`}>
                 Personaje {character.split('/').pop()}

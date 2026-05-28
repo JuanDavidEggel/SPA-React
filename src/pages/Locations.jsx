@@ -28,11 +28,11 @@ function Locations() {
   }, [])
 
   if (loading) {
-    return <h2>Cargando...</h2>
+    return <p>Cargando...</p> // muestra solo el mensaje, nada más de la página se renderiza
   }
 
   if (error) {
-    return <h2>Error</h2>
+    return <p>Error</p>
   }
 
   return (

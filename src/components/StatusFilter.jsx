@@ -1,13 +1,13 @@
 function StatusFilter({ status, setStatus, setPage }) {
     return (
-        <select
+      <select
         value={status}
         onChange={(e) => { /*Cuando cambia el filtro: se actualiza status y vuelve a página 1*/
           setStatus(e.target.value)
           setPage(1)
         }}>
 
-        <option value="">
+        <option value=""> {/*El valor vacío representa el filtro "Todos".*/}
           Todos
         </option>
 

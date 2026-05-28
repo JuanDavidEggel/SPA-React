@@ -1,4 +1,4 @@
-.app {
+.app { /*selector de clase*/
   padding: 30px;
 }
 
@@ -9,7 +9,7 @@
   margin-bottom: 40px;
 }
 
-h2 {
+h2 { /*selector de etiqueta*/
   margin-bottom: 25px;
 }
 

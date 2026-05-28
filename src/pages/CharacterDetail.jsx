@@ -4,8 +4,8 @@ import { useParams, useNavigate } from 'react-router-dom' /*useParams es un hook
 import EpisodeList from '../components/EpisodeList'
 
 function CharacterDetail() {
-  const { id } = useParams()
-  const navigate = useNavigate()
+  const { id } = useParams() //obtiene el id dinamico desde la URL - useParams devuelve un objeto y se desestructura para obtener solo el id
+  const navigate = useNavigate() //funcion que permite navegar entre paginas
   const [character, setCharacter] = useState(null) /*estado que inicialmente no tiene un personaje cargado; luego almacenará un objeto con los datos del personaje.*/
   const [loading, setLoading] = useState(true) /*useState sirve para guardar datos que pueden cambiar.*/
   const [error, setError] = useState(false)
@@ -31,11 +31,11 @@ function CharacterDetail() {
   }, [id]) /*useEffect se ejecuta cada vez que cambia el id*/
 
   if (loading) {
-    return <h2>Cargando personaje...</h2>
+    return <p>Cargando personaje...</p> //muestra el mensaje dentro de la página, el resto del contenido sigue renderizándose
   }
 
   if (error) {
-    return <h2>Error al cargar personaje</h2>
+    return <p>Error al cargar personaje</p>
   }
 
   return (
@@ -55,7 +55,7 @@ function CharacterDetail() {
       <p>Especie: {character.species}</p>
 
       <h3>Episodios</h3>
-      <EpisodeList episodes={character.episode} />
+      <EpisodeList episodes={character.episode} /> {/*character.episode array de episodios donde aparece el personaje*/}
     </div>
   ) 
 }
